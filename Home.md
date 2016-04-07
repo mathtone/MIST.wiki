@@ -1,0 +1,67 @@
+Using MIST from Nuget.org
+
+Install MIST build components (available from nuget.org) in the project containing classes for which you would like notification to be automatically implemented.
+
+Install-Package Mathtone.MIST
+
+Unload and Edit the project file, adding the following build task.  The location of the Mathtone.MIST.Builder assembly is the default and can be changed by modifying your local Nuget.config file.
+
+&lt;UsingTask TaskName="Mathtone.MIST.NotificationWeaverBuildTask"      AssemblyFile="$(ProjectDir)..\packages\Mathtone.MIST.1.0.0\tools\Mathtone.MIST.Builder.dll" /&gt;
+   &lt;Target Name="AfterBuild"&gt;
+   &lt;NotificationWeaverBuildTask TargetPath="$(TargetPath)" DebugMode="True" /&gt;
+&lt;/Target&gt;
+
+Apply notification attributes
+
+Use the "NotifierAttribute", "NotifyAttribute" and "NotifyTargetAttributte"
+
+Typical usage scenario:
+
+'    public class NotifierBase : INotifyPropertyChanged {
+
+		[NotifyTarget]
+		protected void RaisePropertyChanged(string propertyName) {
+			var method = PropertyChanged;
+			if (method != null) {
+				PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+
+		public event PropertyChangedEventHandler PropertyChanged;
+    }
+
+	[Notifier(NotificationMode.Implicit)]
+	public class ImplicitTestNotifier : NotifierBase {
+
+		public string Property1 { get; set; }
+
+		public string Property2 { get; set; }
+
+		public string Property3 { get; set; }
+
+		[IgnoreNotify]
+		public string Supressed { get; set; }
+
+		[Notify("Prop1And2", "Property1", "Property2")]
+		public string Prop1And2 { get; set; }
+	}
+
+	[Notifier]
+	public class ExplicitTestNotifier : NotifierBase {
+
+		[Notify]
+		public string Property1 { get; set; }
+
+		[Notify]
+		public string Property2 { get; set; }
+
+		[Notify]
+		public string Property3 { get; set; }
+
+		public string Supressed { get; set; }
+
+		[Notify("Prop1And2", "Property1", "Property2")]
+		public string Prop1And2 { get; set; }
+	}'
+
+
