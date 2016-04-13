@@ -39,7 +39,7 @@ Typical usage scenario:
 
 		public string Property3 { get; set; }
 
-		[IgnoreNotify]
+		[SupressNotify]
 		public string Supressed { get; set; }
 
 		[Notify("Prop1And2", "Property1", "Property2")]
