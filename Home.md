@@ -4,7 +4,7 @@ Using MIST from Nuget.org
 
 Install-Package Mathtone.MIST
 
-2. Unload and Edit the project file, adding the following build task.  The location of the Mathtone.MIST.Builder assembly is the default and can be changed by modifying your local Nuget.config file.
+2. Unload and Edit the project file, adding the following build task.  The location of the Mathtone.MIST.Builder assembly is the default and can be changed by modifying your local Nuget.config file (If you install MIST via the nuget package, this should be handled for you).
 
 &lt;UsingTask TaskName="Mathtone.MIST.NotificationWeaverBuildTask"      AssemblyFile="$(ProjectDir)..\packages\Mathtone.MIST.1.0.1\tools\Mathtone.MIST.Builder.dll" /&gt;
    &lt;Target Name="AfterBuild"&gt;
