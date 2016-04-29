@@ -17,7 +17,7 @@ Apply notification attributes
 
 Typical usage scenario:
 
-'    public class NotifierBase : INotifyPropertyChanged {
+    public class NotifierBase : INotifyPropertyChanged {
 
 		[NotifyTarget]
 		protected void RaisePropertyChanged(string propertyName) {
