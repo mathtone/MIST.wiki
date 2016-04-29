@@ -62,6 +62,6 @@ Typical usage scenario:
 
 		[Notify("Prop1And2", "Property1", "Property2")]
 		public string Prop1And2 { get; set; }
-	}'
+	}
 
 
