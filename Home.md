@@ -64,4 +64,4 @@ Typical usage scenario:
 		public string Prop1And2 { get; set; }
 	}
 
-
+If it's all wired up correctly, you should see a message in the build output window: "Lightly Misting: <your project output>"
