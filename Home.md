@@ -64,4 +64,18 @@ Typical usage scenario:
 		public string Prop1And2 { get; set; }
 	}
 
-If it's all wired up correctly, you should see a message in the build output window: "Lightly Misting: &lt;your project output&gt;" at build time.  Happy coding!
+If it's all wired up correctly, you should see a message in the build output window: "Lightly Misting: &lt;your project output&gt;" at build time.
+
+OnChange Notification.
+Additionally, the MIST utility supports notification only when the value being set changes from a previous value.  This is controlled by setting the notifycation style to NotificationStyle.OnChange and this can be applied to the NotifierAttribute as a default, or the NotifyAttribute as an override:
+        
+        [Notifier(NotificationMode.Implicit, NotificationStyle.OnChange)]
+	public class OnChangeTest : TestNotifierBase
+	{
+		public string StringValue { get; set; } = "";
+
+		[Notify(NotificationStyle.OnSet)]
+		public string ExplicitOnSetString { get; set; }
+	}
+
+Happy coding!
