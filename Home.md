@@ -66,10 +66,11 @@ Typical usage scenario:
 
 If it's all wired up correctly, you should see a message in the build output window: "Lightly Misting: &lt;your project output&gt;" at build time.
 
-OnChange Notification.
+OnChange Notification:
+
 Additionally, the MIST utility supports notification only when the value being set changes from a previous value.  This is controlled by setting the notifycation style to NotificationStyle.OnChange and this can be applied to the NotifierAttribute as a default, or the NotifyAttribute as an override.  This method respects all known conventions (at least those known to me) for the comparing of equality among value & reference types, including overridden "Equals" methods, etc:
         
-        [Notifier(NotificationMode.Implicit, NotificationStyle.OnChange)]
+       [Notifier(NotificationMode.Implicit, NotificationStyle.OnChange)]
 	public class OnChangeTest : TestNotifierBase
 	{
 		public string StringValue { get; set; } = "";
