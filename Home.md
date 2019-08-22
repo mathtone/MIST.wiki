@@ -1,3 +1,5 @@
+Edit: Aug. 22 2019 - Beta release pending.
+
 Using MIST from Nuget.org
 
 1. Install MIST build components (available from nuget.org) in the project containing classes for which you would like notification to be automatically implemented.
